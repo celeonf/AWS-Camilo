@@ -1,0 +1,27 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Description: Infraestructura básica con una instancia EC2
+Resources:
+  MyEC2Instance:
+    Type: AWS::EC2::Instance
+    Properties:
+      InstanceType: t2.micro
+      ImageId: ami-0c55b159cbfafe1f0 # Amazon Linux 2 en us-east-1
+      KeyName: my-key-pair # Cambia por el nombre de tu key pair
+      Tags:
+        - Key: Name
+          Value: MiInstanciaEC2
+
+  MyUserGroup:
+    Type: AWS::IAM::Group
+    Properties:
+      GroupName: MiGrupoUsuarios
+  
+  MyVPC:
+    Type: AWS::EC2::VPC
+    Properties:
+      CidrBlock: 10.0.0.0/16
+      EnableDnsSupport: true
+      EnableDnsHostnames: true
+      Tags:
+        - Key: Name
+          Value: MiVPC
